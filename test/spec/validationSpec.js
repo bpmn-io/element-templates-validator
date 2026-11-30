@@ -1330,6 +1330,48 @@ describe('Validator', function() {
     });
 
 
+    it('should validate updatePaths templates', function() {
+
+      // given
+      const samples = require('../fixtures/update-paths.json');
+
+      // when
+      const {
+        valid,
+        results
+      } = validateAllZeebe(samples);
+
+      // then
+      expect(valid).to.be.true;
+      expect(results.length).to.eql(samples.length);
+      expect(results.every(r => r.valid)).to.be.true;
+      expect(results.map(r => r.object)).to.eql(samples);
+    });
+
+
+    it('should validate updatePaths templates with errors', function() {
+
+      // given
+      const samples = require('../fixtures/update-paths-broken.json');
+
+      // when
+      const {
+        valid,
+        results
+      } = validateAllZeebe(samples);
+
+      // then
+      expect(valid).to.be.false;
+      expect(results.every(r => !r.valid)).to.be.true;
+      expect(results.map(r => r.object)).to.eql(samples);
+
+      const messages = results.flatMap(r => r.errors.map(e => e.message));
+
+      expect(messages).to.include('update path requires exactly one of beforeVersion or templateId');
+      expect(messages).to.include('message is only allowed on migration paths');
+    });
+
+
     describe('property', function() {
 
       it('should validate', function() {

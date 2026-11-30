@@ -6,6 +6,9 @@ All notable changes to [element-templates-validator](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FEAT`: validate `updatePaths` ([camunda/element-templates-json-schema#270](https://github.com/camunda/element-templates-json-schema/pull/270))
+* `DEPS`: update to `@camunda/zeebe-element-templates-json-schema@0.47.0`
+
 ## 2.26.0
 
 * `FEAT`: validate `zeebe:agentDefinition` binding ([#93](https://github.com/bpmn-io/element-templates-validator/pull/93))

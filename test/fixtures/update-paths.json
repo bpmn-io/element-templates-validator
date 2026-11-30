@@ -1,0 +1,158 @@
+[
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "REST Connector",
+    "id": "update-paths-update",
+    "description": "A template that guides elements from older versions of itself",
+    "version": 3,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": [
+      {
+        "beforeVersion": 2
+      },
+      {
+        "beforeVersion": 3,
+        "changes": "The `method` input was renamed to `httpMethod`.\n\nCheck the **HTTP method** of your task.",
+        "hints": [
+          {
+            "from": {
+              "type": "zeebe:input",
+              "name": "method"
+            },
+            "to": {
+              "type": "zeebe:input",
+              "name": "httpMethod"
+            },
+            "values": {
+              "GET": "get",
+              "POST": "post",
+              "*": "get"
+            }
+          },
+          {
+            "from": {
+              "type": "zeebe:taskHeader",
+              "key": "retries"
+            },
+            "to": {
+              "type": "zeebe:taskDefinition",
+              "property": "retries"
+            }
+          }
+        ]
+      }
+    ],
+    "properties": [
+      {
+        "type": "Hidden",
+        "value": "io.camunda:http-json:1",
+        "binding": {
+          "type": "zeebe:taskDefinition",
+          "property": "type"
+        }
+      },
+      {
+        "label": "HTTP method",
+        "type": "Dropdown",
+        "value": "get",
+        "choices": [
+          { "name": "GET", "value": "get" },
+          { "name": "POST", "value": "post" }
+        ],
+        "binding": {
+          "type": "zeebe:input",
+          "name": "httpMethod"
+        }
+      },
+      {
+        "label": "Retries",
+        "type": "String",
+        "value": "3",
+        "binding": {
+          "type": "zeebe:taskDefinition",
+          "property": "retries"
+        }
+      }
+    ]
+  },
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "REST Connector",
+    "id": "update-paths-migration",
+    "description": "A template that elements using other templates can migrate to",
+    "version": 1,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": [
+      {
+        "templateId": "legacy-http-connector"
+      },
+      {
+        "templateId": "legacy-rest-connector",
+        "message": "Migrate to the new REST Connector",
+        "changes": "Authentication moved to a dedicated input.",
+        "hints": [
+          {
+            "from": {
+              "type": "zeebe:property",
+              "name": "authType"
+            },
+            "to": {
+              "type": "zeebe:input",
+              "name": "authentication"
+            },
+            "values": {
+              "basic": true,
+              "*": false
+            }
+          },
+          {
+            "from": {
+              "type": "zeebe:taskHeader",
+              "key": "timeoutMode"
+            },
+            "to": {
+              "type": "zeebe:input",
+              "name": "timeout"
+            },
+            "values": {
+              "short": 30,
+              "long": 120
+            }
+          }
+        ]
+      }
+    ],
+    "properties": [
+      {
+        "type": "Hidden",
+        "value": "io.camunda:http-json:1",
+        "binding": {
+          "type": "zeebe:taskDefinition",
+          "property": "type"
+        }
+      },
+      {
+        "label": "Authentication",
+        "type": "Boolean",
+        "value": false,
+        "binding": {
+          "type": "zeebe:input",
+          "name": "authentication"
+        }
+      },
+      {
+        "label": "Timeout (seconds)",
+        "type": "Number",
+        "value": 30,
+        "binding": {
+          "type": "zeebe:input",
+          "name": "timeout"
+        }
+      }
+    ]
+  }
+]
