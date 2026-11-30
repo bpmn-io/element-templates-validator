@@ -1,0 +1,165 @@
+[
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "Update Paths",
+    "id": "update-paths-not-array",
+    "version": 2,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": {
+      "beforeVersion": 2
+    },
+    "properties": []
+  },
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "Update Paths",
+    "id": "update-paths-missing-identifier",
+    "version": 2,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": [
+      {
+        "changes": "Neither `beforeVersion` nor `templateId` given."
+      }
+    ],
+    "properties": []
+  },
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "Update Paths",
+    "id": "update-paths-both-identifiers",
+    "version": 2,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": [
+      {
+        "beforeVersion": 2,
+        "templateId": "legacy-template"
+      }
+    ],
+    "properties": []
+  },
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "Update Paths",
+    "id": "update-paths-message-on-update",
+    "version": 2,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": [
+      {
+        "beforeVersion": 2,
+        "message": "Only allowed on migration paths"
+      }
+    ],
+    "properties": []
+  },
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "Update Paths",
+    "id": "update-paths-invalid-identifier-types",
+    "version": 2,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": [
+      {
+        "beforeVersion": "2"
+      },
+      {
+        "beforeVersion": 1.5
+      },
+      {
+        "templateId": 1
+      }
+    ],
+    "properties": []
+  },
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "Update Paths",
+    "id": "update-paths-hint-missing-to",
+    "version": 2,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": [
+      {
+        "beforeVersion": 2,
+        "hints": [
+          {
+            "from": {
+              "type": "zeebe:input",
+              "name": "method"
+            }
+          }
+        ]
+      }
+    ],
+    "properties": []
+  },
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "Update Paths",
+    "id": "update-paths-hint-invalid-binding",
+    "version": 2,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": [
+      {
+        "beforeVersion": 2,
+        "hints": [
+          {
+            "from": {
+              "type": "zeebe:input"
+            },
+            "to": {
+              "type": "zeebe:foo",
+              "name": "method"
+            }
+          }
+        ]
+      }
+    ],
+    "properties": []
+  },
+  {
+    "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "name": "Update Paths",
+    "id": "update-paths-hint-invalid-values",
+    "version": 2,
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "updatePaths": [
+      {
+        "beforeVersion": 2,
+        "hints": [
+          {
+            "from": {
+              "type": "zeebe:input",
+              "name": "method"
+            },
+            "to": {
+              "type": "zeebe:input",
+              "name": "httpMethod"
+            },
+            "values": {
+              "GET": {
+                "value": "get"
+              },
+              "POST": null
+            }
+          }
+        ]
+      }
+    ],
+    "properties": []
+  }
+]
