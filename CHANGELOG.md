@@ -8,6 +8,7 @@ ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: validate `updatePaths` ([camunda/element-templates-json-schema#270](https://github.com/camunda/element-templates-json-schema/pull/270))
 * `DEPS`: update to `@camunda/zeebe-element-templates-json-schema@0.47.0`
+* `DEPS`: update to `min-dash@5.1.0`
 
 ## 2.26.0
 
